@@ -1,4 +1,4 @@
-{"generated_at":"2026-12-17T09:46:43+00:00","venues":[
+{"generated_at":"2026-12-17T15:38:07+00:00","venues":[
 {"id":"topsecret","name":"The Top Secret Comedy Club","url":"https://thetopsecretcomedyclub.co.uk/events-listings/","address":"170 Drury Lane, London WC2B 5QF","city":"London","area":"Covent Garden","lat":51.5155,"lng":-0.1219,"tags":["Comedy"]},
 {"id":"unionchapel","name":"Union Chapel","url":"https://unionchapel.org.uk/venue/whats-on","address":"19b Compton Terrace, London N1 2UN","city":"London","area":"Islington","lat":51.5437,"lng":-0.1026,"tags":["Music"]},
 {"id":"saatchi","name":"Saatchi Gallery","url":"https://www.saatchigallery.com/whats-on","address":"Duke of York's HQ, King's Road, London SW3 4RY","city":"London","area":"Chelsea","lat":51.4906,"lng":-0.1587,"tags":["Art","Exhibition"]},
@@ -7,7 +7,6 @@
 {"id":"o2arena","name":"The O2 arena","url":"https://www.theo2.co.uk/events/venue/the-o2-arena","address":"Peninsula Square, London SE10 0DX","city":"London","area":"Greenwich","lat":51.503,"lng":0.0032,"tags":[]},
 {"id":"indigo","name":"indigo at The O2","url":"https://www.theo2.co.uk/events/venue/indigo-at-the-o2","address":"Peninsula Square, London SE10 0DX","city":"London","area":"Greenwich","lat":51.5027,"lng":0.0035,"tags":[]},
 {"id":"wiltons","name":"Wilton's Music Hall","url":"https://wiltons.org.uk/whats-on/","address":"1 Graces Alley, London E1 8JB","city":"London","area":"Whitechapel","lat":51.5105,"lng":-0.0674,"tags":["Comedy","Music","Opera","Theatre"]},
-{"id":"southbankcentre","name":"Southbank Centre","url":"https://www.southbankcentre.co.uk/whats-on/","address":"Belvedere Road, London SE1 8XX","city":"London","area":"South Bank","lat":51.5059,"lng":-0.1166,"tags":["Art","Classical","Comedy","Dance","Exhibition","Music","Talks","Theatre"]},
 {"id":"sadlerswells","name":"Sadler's Wells","url":"https://www.sadlerswells.com/whats-on/","address":"Rosebery Avenue, London EC1R 4TN","city":"London","area":"Clerkenwell","lat":51.5294,"lng":-0.1063,"tags":["Dance"]},
 {"id":"peacock","name":"Peacock Theatre","url":"https://www.sadlerswells.com/whats-on/","address":"Portugal Street, London WC2A 2HT","city":"London","area":"Holborn","lat":51.514,"lng":-0.1178,"tags":["Dance"]},
 {"id":"sadlerswellseast","name":"Sadler's Wells East","url":"https://www.sadlerswells.com/whats-on/","address":"Queen Elizabeth Olympic Park, London E20","city":"London","area":"Stratford","lat":51.5436,"lng":-0.0147,"tags":["Dance"]},
@@ -27,12 +26,10 @@
 {"id":"genesis","name":"Genesis Cinema","url":"https://www.genesiscinema.co.uk/whatson/events","address":"93-95 Mile End Road, London E1 4UJ","city":"London","area":"Stepney Green","lat":51.5218,"lng":-0.0468,"tags":["Film"]},
 {"id":"yard","name":"The Yard Theatre","url":"https://www.theyardtheatre.co.uk/whats-on","address":"Unit 2a Queen's Yard, White Post Lane, London E9 5EN","city":"London","area":"Hackney Wick","lat":51.544,"lng":-0.0249,"tags":["Nightlife","Theatre"]},
 {"id":"space","name":"The Space","url":"https://space.org.uk/whats-on/","address":"269 Westferry Road, London E14 3RS","city":"London","area":"Isle of Dogs","lat":51.4905,"lng":-0.0233,"tags":["Comedy","Music","Theatre"]},
-{"id":"stratfordeast","name":"Stratford East","url":"https://www.stratfordeast.com/whats-on/","address":"Gerry Raffles Square, London E15 1BN","city":"London","area":"Stratford","lat":51.5429,"lng":-0.0003,"tags":["Theatre"]},
 {"id":"theatreship","name":"Theatreship","url":"https://theatreship.co.uk/#tickets","address":"Millwall Cutting, Arts and Heritage Berth, London E14 9SH","city":"London","area":"Canary Wharf","lat":51.5011,"lng":-0.0161,"tags":["Film","Music"]},
 {"id":"hackneyempire","name":"Hackney Empire","url":"https://www.hackneyempire.co.uk/whats-on","address":"291 Mare Street, London E8 1EJ","city":"London","area":"Hackney Central","lat":51.5463,"lng":-0.0555,"tags":["Comedy","Dance","Music","Opera","Theatre"]},
 {"id":"kingshead","name":"King's Head Theatre","url":"https://kingsheadtheatre.com/whats-on","address":"Islington Square, 115 Upper Street, London N1 1QN","city":"London","area":"Islington","lat":51.5392,"lng":-0.1027,"tags":["Theatre"]},
 {"id":"almeida","name":"Almeida Theatre","url":"https://almeida.co.uk/whats-on/","address":"Almeida Street, London N1 1TA","city":"London","area":"Islington","lat":51.5395,"lng":-0.1025,"tags":["Theatre"]},
-{"id":"youngvic","name":"Young Vic","url":"https://www.youngvic.org/whats-on/","address":"66 The Cut, London SE1 8LZ","city":"London","area":"Waterloo","lat":51.5036,"lng":-0.1076,"tags":["Theatre"]},
 {"id":"uniontheatre","name":"Union Theatre","url":"https://uniontheatre.biz/whats-on/","address":"Old Union Arches, 229 Union Street, London SE1 0LR","city":"London","area":"Southwark","lat":51.5039,"lng":-0.101,"tags":["Theatre"]},
 {"id":"rbo","name":"Royal Opera House","url":"https://www.rbo.org.uk/tickets-and-events","address":"Bow Street, London WC2E 9DD","city":"London","area":"Covent Garden","lat":51.5129,"lng":-0.1222,"tags":["Dance","Opera"]},
 {"id":"tobaccodock","name":"Tobacco Dock","url":"https://www.tobaccodocklondon.com/events/","address":"50 Porter's Walk, London E1W 2SF","city":"London","area":"Wapping","lat":51.5084,"lng":-0.059,"tags":["Exhibition","Festival"]}
