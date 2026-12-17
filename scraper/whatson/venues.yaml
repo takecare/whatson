@@ -90,6 +90,7 @@ venues:
     lat: 51.5059
     lng: -0.1166
     tags: [Art, Classical, Comedy, Dance, Exhibition, Music, Talks, Theatre]
+    enabled: false  # Cloudflare challenge since late 2026; see README
 
   - id: sadlerswells
     name: Sadler's Wells
@@ -289,6 +290,7 @@ venues:
     lat: 51.5429
     lng: -0.0003
     tags: [Theatre]
+    enabled: false  # Cloudflare challenge since late 2026; see README
 
   - id: theatreship
     name: Theatreship
@@ -339,6 +341,7 @@ venues:
     lat: 51.5036
     lng: -0.1076
     tags: [Theatre]
+    enabled: false  # Cloudflare challenge since late 2026; see README
 
   - id: uniontheatre
     name: Union Theatre
