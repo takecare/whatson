@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<script async src="https://www.googletagmanager.com/gtm.js?id=G-EJK2Z98WWH"></script>
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexmas Lates with Pop Never Dies DJs at The Lexington London. Live Music, DJs, Beer and Bourbon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0a0a;
+  --bg-alt: #121211;
+  --bg-raised: #1a1918;
+  --line: #2b2927;
+  --line-soft: #1f1e1c;
+  --text-dark: #f4f2ee;
+  --text-mid: #bdb8b0;
+  --text-light: #85807a;
+  --gold: #c9a84c;
+  --serif: 'Cormorant', Georgia, serif;
+  --sans: 'Montserrat', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text-dark); font-family: var(--sans); font-size: 14px; line-height: 1.7; overflow-x: hidden; }
+
+/* NAV (same as index.php / events.php) */
+header { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav-top { display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; height: 64px; }
+.nav-logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; letter-spacing: 0.04em; color: var(--text-dark); text-decoration: none; line-height: 1.1; }
+.nav-logo span { display: block; font-size: 0.58rem; font-family: var(--sans); font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text-light); margin-top: 3px; }
+.nav-links { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+.nav-links a { font-family: var(--sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.current { color: var(--text-dark); }
+.nav-reservations { font-family: var(--sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bg); background: var(--text-dark); padding: 0.65rem 1.5rem; text-decoration: none; transition: background 0.2s; }
+.nav-reservations:hover { background: #d6d2ca; }
+.nav-burger { display: none; flex-direction: column; justify-content: center; align-items: center; width: 34px; height: 34px; gap: 5px; background: none; border: none; cursor: pointer; padding: 0; margin-left: 1rem; flex-shrink: 0; }
+.nav-burger span { display: block; width: 22px; height: 2px; background: var(--text-dark); transition: transform 0.25s ease, opacity 0.2s ease; }
+.nav-burger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-burger.active span:nth-child(2) { opacity: 0; }
+.nav-burger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-mobile-menu { max-height: 0; overflow: hidden; background: var(--bg); border-bottom: 0 solid var(--line); transition: max-height 0.3s ease, border-color 0.3s ease; }
+.nav-mobile-menu.open { max-height: 520px; border-bottom: 1px solid var(--line); }
+.nav-mobile-menu ul { list-style: none; padding: 0.5rem 2.5rem 0; }
+.nav-mobile-menu li { border-bottom: 1px solid var(--line-soft); }
+.nav-mobile-menu li:last-child { border-bottom: none; }
+.nav-mobile-menu a { display: block; padding: 1rem 0; font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+.nav-mobile-menu a:hover { color: var(--text-dark); }
+.nav-mobile-reservations { display: block; margin: 1.3rem 2.5rem 1.5rem; text-align: center; font-family: var(--sans); font-size: 0.65rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bg); background: var(--text-dark); padding: 0.8rem; text-decoration: none; }
+
+/* BREADCRUMB */
+.crumb { margin-top: 64px; padding: 1.4rem 2.5rem; border-bottom: 1px solid var(--line); }
+.crumb a { font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-light); text-decoration: none; transition: color 0.2s; }
+.crumb a:hover { color: var(--text-dark); }
+
+/* EVENT PANEL — poster left, details right */
+.event-panel { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+.event-poster { background: var(--bg-alt); border-right: 1px solid var(--line); padding: 3rem; display: flex; align-items: flex-start; justify-content: center; }
+.event-poster-inner { position: sticky; top: calc(64px + 3rem); width: 100%; max-width: 640px; }
+.event-poster img { width: 100%; height: auto; display: block; }
+.event-poster.no-img img { display: none; }
+.event-poster.no-img .event-poster-inner { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; background: var(--bg-raised); }
+.event-poster.no-img .event-poster-inner::after { content: 'The Lexington'; font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--text-light); }
+
+.event-details { padding: 5rem 4.5rem; display: flex; flex-direction: column; justify-content: center; }
+.event-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.4rem; }
+.tag { font-family: var(--sans); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; padding: 0.35rem 0.75rem; border: 1px solid var(--line); color: var(--text-light); }
+.tag.club { color: var(--gold); border-color: rgba(201,168,76,0.45); }
+.tag.gig { color: var(--text-dark); border-color: rgba(255,255,255,0.25); }
+.serif-heading { font-family: var(--serif); font-weight: 300; font-style: italic; line-height: 1.15; color: var(--text-dark); }
+.event-details h1 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); margin-bottom: 1.8rem; overflow-wrap: anywhere; }
+
+.info-rows { border-top: 1px solid var(--line); margin-bottom: 2rem; }
+.info-row { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 0.8rem; font-weight: 300; color: var(--text-mid); }
+.info-row .k { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-light); padding-top: 0.2rem; flex-shrink: 0; }
+.info-row .v { text-align: right; color: var(--text-dark); }
+
+.hours-label { font-family: var(--sans); font-size: 0.58rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; }
+.stage-times { margin-bottom: 2rem; }
+.stage-row { font-family: var(--sans); font-size: 0.78rem; font-weight: 300; color: var(--text-mid); padding: 0.35rem 0; border-bottom: 1px solid var(--line-soft); }
+
+.event-desc { font-family: var(--sans); font-size: 0.84rem; font-weight: 300; line-height: 1.95; color: var(--text-mid); margin-bottom: 2.2rem; overflow-wrap: anywhere; }
+.event-desc a { color: var(--text-dark); text-underline-offset: 3px; }
+.event-desc a:hover { color: var(--gold); }
+.event-desc strong, .event-desc b { font-weight: 500; color: var(--text-dark); }
+.event-desc img, .event-desc iframe { max-width: 100%; }
+
+.btn-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.pill { display: inline-block; text-align: center; font-family: var(--sans); font-size: 0.63rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.8rem 1.7rem; text-decoration: none; white-space: nowrap; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.pill-outline { color: var(--text-dark); border: 1px solid var(--text-dark); }
+.pill-outline:hover { background: var(--text-dark); color: var(--bg); }
+.pill-quiet { color: var(--text-mid); border: 1px solid var(--line); }
+.pill-quiet:hover { color: var(--text-dark); border-color: var(--text-dark); }
+.pill-filled { color: var(--bg); background: var(--text-dark); border: 1px solid var(--text-dark); }
+.pill-filled:hover { background: #d6d2ca; border-color: #d6d2ca; }
+
+.id-note { display: inline-flex; align-self: flex-start; align-items: center; gap: 0.5rem; font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-light); border: 1px solid var(--line); padding: 0.5rem 0.9rem; }
+.id-note::before { content: '★'; color: var(--gold); }
+
+/* COMING UP — same cards as events.php */
+.coming-up { padding: 5rem 2.5rem 6rem; background: var(--bg); }
+.coming-up-hd { text-align: center; margin-bottom: 3rem; }
+.eyebrow { font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--text-light); margin-bottom: 1.2rem; }
+.coming-up-hd .serif-heading { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.events-grid { max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.event-card { display: flex; flex-direction: column; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); }
+.event-img { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--bg-raised); }
+.event-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94); }
+.event-img:hover img { transform: scale(1.04); }
+.event-img.no-img img { display: none; }
+.event-img.no-img::after { content: 'The Lexington'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-style: italic; font-size: 1.4rem; color: var(--text-light); }
+.event-label { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 1; font-family: var(--sans); font-size: 0.54rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; padding: 0.3rem 0.65rem; background: rgba(10,10,10,0.82); color: var(--text-dark); border: 1px solid rgba(255,255,255,0.18); }
+.event-label.club { color: var(--gold); border-color: rgba(201,168,76,0.45); }
+.event-body { flex: 1; display: flex; flex-direction: column; padding: 1.3rem 1.2rem 1.4rem; }
+.event-date { font-family: var(--sans); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.5rem; }
+.event-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; font-style: italic; line-height: 1.2; color: var(--text-dark); overflow-wrap: anywhere; }
+.event-title a { color: inherit; text-decoration: none; transition: color 0.2s; }
+.event-title a:hover { color: var(--text-mid); }
+.coming-up-more { text-align: center; margin-top: 3rem; }
+
+/* FOOTER */
+footer { padding: 2rem 2.5rem; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: var(--bg); }
+.footer-copy { font-family: var(--sans); font-size: 0.62rem; color: var(--text-light); }
+.footer-social { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.footer-social a { font-family: var(--sans); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+.footer-social a:hover { color: var(--text-dark); }
+.footer-addr { font-family: var(--sans); font-size: 0.62rem; color: var(--text-light); }
+.footer-addr a { color: inherit; text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 1400px) { .events-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .events-grid .event-card:nth-child(5) { display: none; } }
+@media (max-width: 1100px) {
+  .events-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .events-grid .event-card:nth-child(4) { display: none; }
+  .event-details { padding: 4rem 3rem; }
+  .event-poster { padding: 2rem; }
+}
+@media (max-width: 960px) {
+  .nav-links { display: none; }
+  .nav-reservations { display: none; }
+  .nav-burger { display: flex; }
+  .nav-top { padding: 0 1.5rem; }
+  .crumb { padding: 1.2rem 1.5rem; }
+  .event-panel { grid-template-columns: 1fr; }
+  .event-poster { border-right: none; border-bottom: 1px solid var(--line); padding: 1.5rem; }
+  .event-poster-inner { position: static; }
+  .event-details { padding: 3rem 1.5rem; }
+  .coming-up { padding: 4rem 1rem; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 760px) {
+  .events-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .events-grid .event-card:nth-child(4) { display: flex; }
+}
+@media (max-width: 520px) {
+  .info-row { flex-direction: column; gap: 0.2rem; }
+  .info-row .v { text-align: left; }
+  .btn-row .pill { flex: 1 1 100%; }
+  .event-title { font-size: 1.1rem; }
+  .event-body { padding: 1rem 0.9rem 1.1rem; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-top">
+    <a href="./index.php" class="nav-logo">
+      The Lexington
+      <span>Pentonville Road &nbsp;N1</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="./events.php" class="current">What&apos;s On</a></li>
+      <li><a href="./index.php#menus">Food &amp; Drink</a></li>
+      <li><a href="./index.php#venue-hire">Venue Hire</a></li>
+      <li><a href="./index.php#openingtimes">Opening Times</a></li>
+      <li><a href="./index.php#location">Location</a></li>
+	  <li><a href="https://shop.thelexington.co.uk">Shop</a></li>
+    </ul>
+    <a href="./index.php#bookings" class="nav-reservations">Book a Table</a>
+    <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navMobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile-menu" id="navMobileMenu">
+    <ul>
+      <li><a href="./events.php">What&apos;s On</a></li>
+      <li><a href="./index.php#menus">Food &amp; Drink</a></li>
+      <li><a href="./index.php#venue-hire">Venue Hire</a></li>
+      <li><a href="./index.php#openingtimes">Opening Times</a></li>
+      <li><a href="./index.php#location">Location</a></li>
+	  <li><a href="https://shop.thelexington.co.uk">Shop</a></li>
+    </ul>
+    <a href="./index.php#bookings" class="nav-mobile-reservations">Book a Table</a>
+  </div>
+</header>
+
+<script>
+(function () {
+  var burger = document.getElementById('navBurger');
+  var menu = document.getElementById('navMobileMenu');
+  function closeMenu() { menu.classList.remove('open'); burger.classList.remove('active'); burger.setAttribute('aria-expanded', 'false'); }
+  burger.addEventListener('click', function () {
+    var isOpen = menu.classList.toggle('open');
+    burger.classList.toggle('active', isOpen);
+    burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function (l) { l.addEventListener('click', closeMenu); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('header')) closeMenu(); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 960) closeMenu(); });
+})();
+</script>
+
+<nav class="crumb" aria-label="Breadcrumb">
+  <a href="./events.php">&larr; Back to What&apos;s On</a>
+</nav>
+
+<!-- EVENT -->
+<section class="event-panel">
+  <div class="event-poster" id="eventPoster">
+    <div class="event-poster-inner">
+      <img src="../uploads/3982.jpg" alt="Lexmas Lates with Pop Never Dies DJs"
+           onerror="document.getElementById('eventPoster').classList.add('no-img');">
+    </div>
+  </div>
+
+  <div class="event-details">
+          <div class="event-tags">
+        <span class="tag club">Club</span>
+      </div>
+    
+    <h1 class="serif-heading">Lexmas Lates with Pop Never Dies DJs</h1>
+
+    <div class="info-rows">
+      <div class="info-row"><span class="k">Date</span><span class="v">Thursday 17th December 2026</span></div>
+      <div class="info-row"><span class="k">Time</span><span class="v">11pm</span></div>
+              <div class="info-row"><span class="k">Price</span><span class="v">FREE</span></div>
+          </div>
+
+    
+          <div class="event-desc">LEXMAS COMETH!<BR><BR>
+This December we'll be open late every night with the club open on Thursdays (and Wednesday 9th) for some extra Lexmas magic!
+<BR><BR>
+Your favourite Lexington DJs and clubnights will be filling the airwaves with Christmas bangers and the usual madness we've all come to know and love them for.
+<BR><BR>
+DJs in the main bar til 3am Wednesday & Thursdays // 4am Friday & Saturday</div>
+    
+    <div class="btn-row">
+              <a href="https://link.dice.fm/Y5f6e0bacf92" class="pill pill-filled" target="_blank" rel="noopener">Get Tickets</a>
+                  <a href="./events.php" class="pill pill-quiet">All Listings</a>
+    </div>
+
+    <p class="id-note">The Lexington is an 18+ venue &ndash; make sure to bring ID.</p>
+  </div>
+</section>
+
+<!-- COMING UP -->
+<section class="coming-up">
+  <div class="coming-up-hd">
+    <p class="eyebrow">Also at The Lexington</p>
+    <h2 class="serif-heading">Coming Up</h2>
+  </div>
+  <div class="events-grid">
+        <article class="event-card">
+      <a href="./event.php?id=4039" class="event-img" aria-label="The Wave Pictures, Jessica&#039;s Brother (Thursday show) – read more">
+                  <span class="event-label">Gig</span>
+                <img src="../uploads/4039.jpg" alt="The Wave Pictures, Jessica&#039;s Brother (Thursday show)" loading="lazy"
+             onerror="this.parentNode.classList.add('no-img');">
+      </a>
+      <div class="event-body">
+        <p class="event-date">Thu 17th December · 7:30pm</p>
+        <h3 class="event-title"><a href="./event.php?id=4039">The Wave Pictures, Jessica&#039;s Brother (Thursday show)</a></h3>
+      </div>
+    </article>
+        <article class="event-card">
+      <a href="./event.php?id=4027" class="event-img" aria-label="The Wave Pictures, Jessica&#039;s Brother (Friday show)  – read more">
+                  <span class="event-label">Gig</span>
+                <img src="../uploads/4027.jpg" alt="The Wave Pictures, Jessica&#039;s Brother (Friday show) " loading="lazy"
+             onerror="this.parentNode.classList.add('no-img');">
+      </a>
+      <div class="event-body">
+        <p class="event-date">Fri 18th December · 7:30pm</p>
+        <h3 class="event-title"><a href="./event.php?id=4027">The Wave Pictures, Jessica&#039;s Brother (Friday show) </a></h3>
+      </div>
+    </article>
+        <article class="event-card">
+      <a href="./event.php?id=3997" class="event-img" aria-label="White Heat Club – read more">
+                  <span class="event-label club">Club</span>
+                <img src="../uploads/3997.jpg" alt="White Heat Club" loading="lazy"
+             onerror="this.parentNode.classList.add('no-img');">
+      </a>
+      <div class="event-body">
+        <p class="event-date">Fri 18th December · 11pm</p>
+        <h3 class="event-title"><a href="./event.php?id=3997">White Heat Club</a></h3>
+      </div>
+    </article>
+        <article class="event-card">
+      <a href="./event.php?id=3674" class="event-img" aria-label="Slady – read more">
+                  <span class="event-label">Gig</span>
+                <img src="../uploads/3674.jpg" alt="Slady" loading="lazy"
+             onerror="this.parentNode.classList.add('no-img');">
+      </a>
+      <div class="event-body">
+        <p class="event-date">Sat 19th December · 7:30pm</p>
+        <h3 class="event-title"><a href="./event.php?id=3674">Slady</a></h3>
+      </div>
+    </article>
+        <article class="event-card">
+      <a href="./event.php?id=3716" class="event-img" aria-label="Age Of Consent Club  – read more">
+                  <span class="event-label club">Club</span>
+                <img src="../uploads/3716.jpg" alt="Age Of Consent Club " loading="lazy"
+             onerror="this.parentNode.classList.add('no-img');">
+      </a>
+      <div class="event-body">
+        <p class="event-date">Sat 19th December · 11pm</p>
+        <h3 class="event-title"><a href="./event.php?id=3716">Age Of Consent Club </a></h3>
+      </div>
+    </article>
+      </div>
+  <div class="coming-up-more">
+    <a href="./events.php" class="pill pill-outline">See All Listings</a>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">&copy; 2026 The Lexington, London</p>
+  <div class="footer-social">
+    <a href="./events.php">What&apos;s On</a>
+    <a href="./index.php#bookings">Bookings</a>
+    <a href="https://www.instagram.com/alessios.pizza" target="_blank">Alessio&apos;s Pizza</a>
+  </div>
+  <p class="footer-addr"><a href="mailto:info@thelexington.co.uk">info@thelexington.co.uk</a> &nbsp;&middot;&nbsp; 020 7837 5371</p>
+</footer>
+
+</body>
+</html>

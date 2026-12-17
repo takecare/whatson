@@ -591,28 +591,29 @@ def test_oldvic(venues):
 def test_lexington(venues):
     base = "https://www.thelexington.co.uk"
     routes = {venues["lexington"].url: "lexington/events.html"}
-    for n in (3877, 3912):
+    for n in (4039, 3982):
         routes[f"{base}/event.php?id={n}"] = f"lexington/event-{n}.html"
-    agg = Lexington(venues["lexington"], FakeFetcher(routes), date(2026, 9, 29))
-    events = {e.url.rsplit("=", 1)[1]: e for e in agg.fetch_events()}
+    agg = Lexington(venues["lexington"], FakeFetcher(routes), date(2026, 12, 17))
+    listed = list(agg.fetch_events())
+    events = {e.url.rsplit("=", 1)[1]: e for e in listed}
 
-    assert len(events) == 89
-    sari = events["3877"]  # "Tue September 29, 19:00"
-    assert sari.title == "Sari Schorr, Joe Hicks"
-    assert sari.start == datetime(2026, 9, 29, 19, 0, tzinfo=LONDON)
-    assert (sari.price_min, sari.price_max) == (25.0, 25.0)  # "adv £25"
-    assert sari.summary and "Celebrate the official London launch" in sari.summary
-    assert sari.booking_url and "tickettailor" in sari.booking_url
-    assert sari.image_url == f"{base}/uploads/3877.jpg"
-    assert sari.tags == ["Music"]
-    club = events["3912"]  # a club night: "Limited free earlybird. £6 Adv. £8 on the door."
-    assert club.start == datetime(2026, 10, 2, 23, 0, tzinfo=LONDON)
-    assert (club.price_min, club.price_max) == (0.0, 8.0)
+    # 101 cards, six of which only say the venue is shut for the holidays.
+    assert len(listed) == 94
+    assert not any("shut" in e.title.lower() for e in listed)
+    gig = events["4039"]  # "Thu 17th December · 7:30pm"
+    assert gig.title == "The Wave Pictures, Jessica's Brother (Thursday show)"
+    assert gig.start == datetime(2026, 12, 17, 19, 30, tzinfo=LONDON)
+    assert (gig.price_min, gig.price_max) == (24.75, 24.75)  # "adv £24.75"
+    assert gig.summary and "Xmas Extravaganza" in gig.summary
+    assert gig.booking_url and "gigantic.com" in gig.booking_url
+    assert gig.image_url == f"{base}/uploads/4039.jpg"
+    assert gig.tags == ["Music"]
+    club = events["3982"]  # labelled Club
+    assert club.start == datetime(2026, 12, 17, 23, 0, tzinfo=LONDON)
     assert set(club.tags) == {"Nightlife", "Music"} and club.category == "Nightlife"
-    quiz = events["3936"]  # listed as a club night, but it's a quiz; no ticket link
-    assert quiz.tags == ["Nightlife"] and quiz.booking_url is None
-    assert quiz.price_min is None  # no saved event page: listed without details
-    assert events["3934"].start == datetime(2027, 3, 9, 19, 30, tzinfo=LONDON)  # next year
+    last = events["4042"]  # "Sat 3rd July · 8pm": next year; no saved page, so no details
+    assert last.start == datetime(2027, 7, 3, 20, 0, tzinfo=LONDON)
+    assert last.price_min is None and last.summary is None
 
 
 def test_genesis(venues):
