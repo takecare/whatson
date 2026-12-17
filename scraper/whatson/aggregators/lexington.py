@@ -14,50 +14,50 @@ from whatson.registry import register
 log = logging.getLogger(__name__)
 
 _QUIZ = re.compile(r"\bquiz\b", re.IGNORECASE)
+# Unlabelled listings that are DJ nights rather than gigs.
+_DJS = re.compile(r"\b(djs?|club)\b", re.IGNORECASE)
+# The listing also announces the days it's closed ("The Lexington is SHUT for holidays!").
+_CLOSED = re.compile(r"\b(shut|closed)\b", re.IGNORECASE)
 
 
 @register
 class Lexington(BaseAggregator):
-    """One page lists every gig and club night with date and time ("Tue September 29,
-    19:00", no year), image and ticket link. Each event's page adds the price line and
-    a description."""
+    """One page lists every gig and club night as a card: label (Gig or Club), date and
+    time ("Thu 17th December · 7:30pm", no year), image and ticket link. Each event's
+    page adds the price and a description."""
 
     venue_id = "lexington"
 
     def fetch_events(self) -> Iterator[Event]:
         listing = self.get_html(self.venue.url)
-        for item in listing.select(".grid-item, .grid-item-club"):
-            when = text_of(item.select_one(".event-date"))
+        for card in listing.select(".event-card"):
+            when = text_of(card.select_one(".event-date"))
             days = parse_dates(when, self.today)
-            title = text_of(item.select_one(".event-title"))
-            link = item.select_one("a.link-box[href]")
-            if not days or not title or not link:
+            title = text_of(card.select_one(".event-title"))
+            link = card.select_one(".event-title a[href]")
+            if not days or not title or not link or _CLOSED.search(title):
                 continue
             url = urljoin(self.venue.url, link["href"])
-            club = "grid-item-club" in item.get("class", [])
+            label = card.select_one(".event-label")
             if _QUIZ.search(title):
                 tags = ["Nightlife"]
-            elif club:
+            elif (label and "club" in label.get("class", [])) or (not label and _DJS.search(title)):
                 tags = ["Nightlife", "Music"]
             else:
                 tags = ["Music"]
-            tickets = item.select_one("a.ticket-box[href]")
-            booking = tickets["href"] if tickets and tickets["href"] != "#" else None
-            src = image_src(item.select_one("img"))
+            tickets = card.select_one("a.pill-filled[href]")
+            booking = tickets["href"] if tickets and tickets["href"].startswith("http") else None
+            src = image_src(card.select_one(".event-img img"))
             price_min = price_max = summary = None
             try:
                 page = self.get_html(url)
             except FetchError as e:
                 log.warning("lexington: no details for %s: %s", url, e)
             else:
-                meta = page.select_one(".event-meta")
-                if meta:
-                    for strong in meta.select("strong"):
-                        strong.decompose()
-                    price_min, price_max = parse_price(text_of(meta))
-                # Paragraphs: sometimes the running order ("8pm Joe Hicks"), then the blurb.
-                paragraphs = [text_of(p) for p in page.select(".text-content > p")]
-                summary = " ".join(p for p in paragraphs if p) or None
+                for row in page.select(".info-row"):
+                    if text_of(row.select_one(".k")).lower() == "price":
+                        price_min, price_max = parse_price(text_of(row.select_one(".v")))
+                summary = text_of(page.select_one(".event-desc")) or None
             yield self.event(
                 title=title,
                 url=url,
