@@ -10,6 +10,7 @@ from whatson.aggregators.arcola import ArcolaTheatre
 from whatson.aggregators.barbican import Barbican
 from whatson.aggregators.cafeoto import CafeOto
 from whatson.aggregators.courtyard import CourtyardTheatre
+from whatson.aggregators.earth import EartH
 from whatson.aggregators.enb import EnglishNationalBallet
 from whatson.aggregators.excel import ExcelLondon, is_trade
 from whatson.aggregators.genesis import GenesisCinema
@@ -880,3 +881,31 @@ def test_tobaccodock_leaves_out_conferences(venues):
     party = [e for e in listed if e.title.startswith("Cirque De Noël")]
     assert len(party) == 3 and party[0].space is None  # "Wapping Lane Entrance" isn't a space
     assert party[0].tags == ["Nightlife"]
+
+
+def test_earth(venues):
+    url = venues["earthackney"].url
+    routes = {url: "earth/events.html"}
+    for page in Path(__file__).parent.glob("fixtures/earth/*.html"):
+        if page.stem != "events":
+            routes[f"{url}{page.stem}/"] = f"earth/{page.name}"
+    listed = list(
+        EartH(venues["earthackney"], FakeFetcher(routes), date(2026, 12, 27)).fetch_events()
+    )
+    events = {e.title: e for e in listed}
+
+    assert len(listed) == 57
+    nye = events["Rhythm Section does NYE: 2026"]  # "Thu 31 Dec", "22:00 - 05:00"
+    assert nye.start == datetime(2026, 12, 31, 22, 0, tzinfo=LONDON) and nye.end is None
+    assert nye.space == "EartH Hall"
+    assert set(nye.tags) == {"Music", "Nightlife"}  # house and techno
+    assert nye.booking_url and "dice.fm" in nye.booking_url
+    assert nye.image_url and nye.summary
+    assert events["Novara Media’s Downstream IRL – What Next for Palestine?"].tags == ["Talks"]
+    assert events["Micky: Don’t Threaten Me With A Good Time"].tags == ["Comedy"]
+    musical = events["WILD WILD – UK – EUROPE TOUR 2027"]
+    assert musical.tags == ["Theatre"] and musical.space is None  # no space given
+    # Without its saved page, an event is still listed, just without genres or space.
+    natalia = events["Natalia Lacunza"]
+    assert natalia.start == datetime(2027, 1, 23, 19, 30, tzinfo=LONDON)
+    assert natalia.tags == [] and natalia.space is None

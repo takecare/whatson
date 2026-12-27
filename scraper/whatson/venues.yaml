@@ -406,7 +406,6 @@ venues:
     lat: 51.5497
     lng: -0.0754
     tags: [Comedy, Film, Music, Talks]
-    enabled: false
 
   - id: troxy
     name: Troxy
