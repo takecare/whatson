@@ -133,7 +133,7 @@ shows the current state.
 | Troxy | ⏸️ Postponed | Cloudflare blocks the scraper's Python HTTP client by its TLS fingerprint (plain `curl` gets through). We don't work around blocks a venue has chosen; retry from the self-hosted runner or look for a feed. |
 | Whitechapel Gallery | ⏸️ Postponed | Same as Troxy: the Python client gets 403 while `curl` gets the page. |
 | Rich Mix | ⏸️ Postponed | Cloudflare challenge page for every client we tried. |
-| EartH Hackney | ⏸️ Postponed | SiteGround captcha for every client we tried. |
+| EartH Hackney | ✅ Collected | Was postponed (SiteGround captcha) until December 2026, when the site opened up again. One listing page of every event: date, door and curfew times, title, blurb and image; each event's page adds its genres and space (EartH Theatre, Hall or Kitchen) and the DICE ticket link. Genres become tags: music by default, plus jazz, classical and club nights (Nightlife); talks, stand-up and musicals get their own tags. No prices (DICE). |
 | Royal Albert Hall | ⏸️ Postponed | Incapsula bot protection. |
 | Southwark Playhouse | ⏸️ Postponed | SiteGround captcha. |
 | The British Academy | ⏸️ Postponed | Cloudflare challenge ("Just a moment…", HTTP 403) for every client we tried. |
