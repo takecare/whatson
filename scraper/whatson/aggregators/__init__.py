@@ -6,6 +6,7 @@ from whatson.aggregators import (  # noqa: F401
     barbican,
     cafeoto,
     courtyard,
+    dice,
     earth,
     enb,
     excel,
