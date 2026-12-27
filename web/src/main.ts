@@ -4,7 +4,7 @@ import { DEFAULT_FILTERS, type Filters, applyFilters, filtersFromQuery, filtersT
 import { setUpAddToHome } from "./install";
 import { activeCount, buildPanel } from "./panel";
 import { type ResultsView, renderResults, renderSources } from "./render";
-import type { Data, SourceStatus, Venue, WhatsOnEvent } from "./types";
+import type { Data, PlannedVenue, SourceStatus, Venue, WhatsOnEvent } from "./types";
 
 async function getJson<T>(name: string): Promise<T | null> {
   try {
@@ -19,7 +19,7 @@ async function loadData(): Promise<Data | null> {
   const [events, venues, status] = await Promise.all([
     getJson<{ generated_at: string; events: WhatsOnEvent[] }>("events.json"),
     getJson<{ venues: Venue[] }>("venues.json"),
-    getJson<{ sources: SourceStatus[] }>("status.json"),
+    getJson<{ sources: SourceStatus[]; planned?: PlannedVenue[] }>("status.json"),
   ]);
   if (!events || !venues) return null;
   return {
@@ -27,6 +27,7 @@ async function loadData(): Promise<Data | null> {
     events: events.events,
     venues: new Map(venues.venues.map((v) => [v.id, v])),
     sources: status?.sources ?? [],
+    planned: status?.planned ?? [],
   };
 }
 

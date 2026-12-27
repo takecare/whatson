@@ -26,7 +26,13 @@ def test_scrape_writes_outputs_and_isolates_failures(tmp_path):
     starts = [e["start"] for e in events]
     assert starts == sorted(starts)
     assert {v["id"] for v in _read(tmp_path / "venues.json")["venues"]} >= {"saatchi", "topsecret"}
-    assert len(_read(tmp_path / "status.json")["sources"]) == len(statuses)
+    status = _read(tmp_path / "status.json")
+    assert len(status["sources"]) == len(statuses)
+    # Venues not collected are listed with why, but not as sources or venues.
+    planned = {v["id"]: v for v in status["planned"]}
+    assert "royalalberthall" in planned and planned["royalalberthall"]["note"]
+    assert "royalalberthall" not in statuses
+    assert "royalalberthall" not in {v["id"] for v in _read(tmp_path / "venues.json")["venues"]}
 
 
 def test_failed_venue_keeps_previous_events(tmp_path):

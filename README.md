@@ -139,6 +139,10 @@ shows the current state.
 | The British Academy | ⏸️ Postponed | Cloudflare challenge ("Just a moment…", HTTP 403) for every client we tried. |
 | ATG Tickets (London & West End) | ⏸️ Skipped for now | A ticket seller covering many theatres rather than a venue. Its robots.txt allows `/whats-on/london-west-end/` but blocks AI crawlers site-wide, and the page as linked (`london,london-west-end`) is disallowed. |
 
+Venues that aren't collected stay in `venues.yaml` with `enabled: false` and a short
+`note` saying why; the site lists them at the end of its Sources table as "Not
+collected yet".
+
 Postponed venues are worth retrying from the self-hosted runner (a home IP) and
 checking for a ticketing-platform feed before giving up on them.
 

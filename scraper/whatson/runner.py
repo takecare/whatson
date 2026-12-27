@@ -158,14 +158,35 @@ def write_outputs(
         out_dir / VENUES_FILE,
         generated,
         "venues",
-        [v.model_dump(mode="json", exclude={"enabled"}) for v in venues.values() if v.enabled],
+        [
+            v.model_dump(mode="json", exclude={"enabled", "note"})
+            for v in venues.values()
+            if v.enabled
+        ],
     )
+    # Venues not collected (yet) are listed too, for the site's Sources table.
+    planned = [
+        v.model_dump(mode="json", include={"id", "name", "url", "area", "city", "note"})
+        for v in venues.values()
+        if not v.enabled
+    ]
     _dump(
-        out_dir / STATUS_FILE, generated, "sources", [s.model_dump(mode="json") for s in statuses]
+        out_dir / STATUS_FILE,
+        generated,
+        "sources",
+        [s.model_dump(mode="json") for s in statuses],
+        planned=planned,
     )
 
 
-def _dump(path: Path, generated_at: str, key: str, items: list[dict]) -> None:
-    """Write {"generated_at": ..., key: [...]} with one item per line, for readable diffs."""
-    lines = ",\n".join(json.dumps(i, ensure_ascii=False, separators=(",", ":")) for i in items)
-    path.write_text(f'{{"generated_at":"{generated_at}","{key}":[\n{lines}\n]}}\n')
+def _dump(path: Path, generated_at: str, key: str, items: list[dict], **more: list[dict]) -> None:
+    """Write {"generated_at": ..., key: [...], ...more} with one item per line, for
+    readable diffs."""
+
+    def array(rows: list[dict]) -> str:
+        lines = ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows)
+        return f"[\n{lines}\n]"
+
+    parts = [f'"generated_at":"{generated_at}"', f'"{key}":{array(items)}']
+    parts += [f'"{name}":{array(rows)}' for name, rows in more.items()]
+    path.write_text("{" + ",".join(parts) + "}\n")

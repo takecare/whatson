@@ -208,7 +208,11 @@ export function renderSources(container: HTMLElement, count: HTMLElement, update
   // The table starts collapsed, so the heading says whether anything is failing.
   const failing = data.sources.filter((s) => !s.ok).length;
   const venues = data.venues.size;
-  count.textContent = `${venues} ${venues === 1 ? "venue" : "venues"}${failing ? ` · ${failing} failing` : ""}`;
+  const planned = data.planned.length;
+  count.textContent =
+    `${venues} ${venues === 1 ? "venue" : "venues"}` +
+    (failing ? ` · ${failing} failing` : "") +
+    (planned ? ` · ${planned} not collected yet` : "");
   count.classList.toggle("err", failing > 0);
   const rows = [...data.venues.values()].map((v) => {
     const s = data.sources.find((x) => x.venue_id === v.id);
@@ -230,12 +234,29 @@ export function renderSources(container: HTMLElement, count: HTMLElement, update
       h("td", {}, state),
     );
   });
+  // Venues not collected (yet), after a divider row, with why.
+  const plannedRows = [...data.planned]
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((v) =>
+      h(
+        "tr",
+        { class: "is-planned" },
+        h("td", {}, h("a", { href: v.url, target: "_blank", rel: "noopener" }, v.name)),
+        h("td", {}, v.area ?? v.city),
+        h("td", { class: "num" }, "–"),
+        h("td", {}, h("span", { class: "status" }, v.note ?? "Not collected yet")),
+      ),
+    );
+  const divider = planned
+    ? h("tr", { class: "sources-divider" }, h("th", { colspan: 4, scope: "rowgroup" }, `Not collected yet (${planned})`))
+    : null;
   container.replaceChildren(
     h(
       "table",
       { class: "sources" },
       h("thead", {}, h("tr", {}, h("th", {}, "Venue"), h("th", {}, "Area"), h("th", { class: "num" }, "Events"), h("th", {}, "Status"))),
       h("tbody", {}, rows),
+      planned ? h("tbody", {}, divider, plannedRows) : null,
     ),
   );
 }
