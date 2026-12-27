@@ -10,6 +10,7 @@ from whatson.aggregators.arcola import ArcolaTheatre
 from whatson.aggregators.barbican import Barbican
 from whatson.aggregators.cafeoto import CafeOto
 from whatson.aggregators.courtyard import CourtyardTheatre
+from whatson.aggregators.dice import BlondiesBrewery, OldBlueLast
 from whatson.aggregators.earth import EartH
 from whatson.aggregators.enb import EnglishNationalBallet
 from whatson.aggregators.excel import ExcelLondon, is_trade
@@ -909,3 +910,32 @@ def test_earth(venues):
     natalia = events["Natalia Lacunza"]
     assert natalia.start == datetime(2027, 1, 23, 19, 30, tzinfo=LONDON)
     assert natalia.tags == [] and natalia.space is None
+
+
+def test_dice_venue_page(venues):
+    # A trimmed copy of the venue's DICE page: just its embedded event data.
+    http = FakeFetcher({OldBlueLast.dice_url: "dice/the-old-blue-last.html"})
+    listed = list(OldBlueLast(venues["oldbluelast"], http, date(2026, 12, 27)).fetch_events())
+    events = {e.title: e for e in listed}
+
+    assert len(listed) == 30  # the page holds the next 30 events
+    nye = events["OLD BLUE LAST NYE HOUSE PARTY"]
+    assert nye.start == datetime(2026, 12, 31, 20, 0, tzinfo=LONDON)
+    assert nye.price_min == 23.0  # 2300 pence
+    assert set(nye.tags) == {"Music", "Nightlife"}
+    assert nye.url.startswith("https://dice.fm/event/") and nye.booking_url == nye.url
+    assert nye.image_url
+    assert events["Hello 2027: Croíthe"].price_min == 0
+
+
+def test_dice_venue_page_tags_and_late_end_times(venues):
+    http = FakeFetcher({BlondiesBrewery.dice_url: "dice/blondies-brewery.html"})
+    listed = list(BlondiesBrewery(venues["blondies"], http, date(2026, 12, 27)).fetch_events())
+
+    assert len(listed) == 19
+    kids = next(e for e in listed if e.title == "KIDS NYE COUNTDOWN")
+    assert set(kids.tags) == {"Music", "Family"}  # not Nightlife, NYE or not
+    karaoke = [e for e in listed if e.title.startswith("Karaoke Thursdays")]
+    # Some end a day late on DICE (20:00 to 23:00 the next day): still one evening.
+    assert karaoke and all(e.end is None and isinstance(e.start, datetime) for e in karaoke)
+    assert all(e.tags == ["Nightlife"] for e in karaoke)

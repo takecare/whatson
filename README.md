@@ -130,12 +130,17 @@ shows the current state.
 | Union Theatre | ✅ Collected | WordPress listing of show thumbnails: title, dates, image and Savoy booking link. No times or prices. |
 | Royal Opera House | ✅ Collected | Royal Ballet and Opera's What's On page embeds its whole programme as JSON (every `?page=` holds the same data, so one request): productions and events with every performance, stage and tags, including access performances. Cinema relays, the Thurrock workshop site, online events and schools-only matinees are left out. Event pages sit under `/events/`, which robots.txt disallows, so prices aren't collected. |
 | Tobacco Dock | ✅ Collected (public events only) | A hire venue: its What's On cards link to event pages with dates, space, "Prices from", times and a ticket link. Business conferences are left out with ExCeL's trade-show check (title and intro wording); food festivals, workouts and party nights stay. Tags come from the title. |
+| The Old Blue Last | ✅ Collected | Their own site shows DICE's ticket widget, so we read the venue's public DICE page (dice.fm/venue/…), which embeds the next 30 events: name, start time, price, image and sold-out state (later events appear as they come within range). DICE has no categories, so tags come from the title: Music, plus Nightlife for club nights and late starts; karaoke and quizzes are Nightlife, comedy Comedy. |
+| Sebright Arms | ✅ Collected | Same as the Old Blue Last (its DICE page). |
+| MOTH Club | ✅ Collected | Same as the Old Blue Last: its own site builds its listing in the browser and links to its DICE page. |
+| Blondies Brewery | ✅ Collected | Same as the Old Blue Last: its DICE page is its listing. Some DICE end times are a day late, so only events of 30 hours or more count as running over several days. |
 | Troxy | ⏸️ Postponed | Cloudflare blocks the scraper's Python HTTP client by its TLS fingerprint (plain `curl` gets through). We don't work around blocks a venue has chosen; retry from the self-hosted runner or look for a feed. |
 | Whitechapel Gallery | ⏸️ Postponed | Same as Troxy: the Python client gets 403 while `curl` gets the page. |
 | Rich Mix | ⏸️ Postponed | Cloudflare challenge page for every client we tried. |
 | EartH Hackney | ✅ Collected | Was postponed (SiteGround captcha) until December 2026, when the site opened up again. One listing page of every event: date, door and curfew times, title, blurb and image; each event's page adds its genres and space (EartH Theatre, Hall or Kitchen) and the DICE ticket link. Genres become tags: music by default, plus jazz, classical and club nights (Nightlife); talks, stand-up and musicals get their own tags. No prices (DICE). |
 | Royal Albert Hall | ⏸️ Postponed | Incapsula bot protection. |
 | Southwark Playhouse | ⏸️ Postponed | SiteGround captcha. |
+| The Shacklewell Arms | 🔜 Planned | Uses DICE like the Old Blue Last, but neither its site nor DICE's event pages link to its DICE venue page, which is what we read. Needs that link. |
 | The British Academy | ⏸️ Postponed | Cloudflare challenge ("Just a moment…", HTTP 403) for every client we tried. |
 | ATG Tickets (London & West End) | ⏸️ Skipped for now | A ticket seller covering many theatres rather than a venue. Its robots.txt allows `/whats-on/london-west-end/` but blocks AI crawlers site-wide, and the page as linked (`london,london-west-end`) is disallowed. |
 

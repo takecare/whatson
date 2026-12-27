@@ -376,6 +376,46 @@ venues:
     lng: -0.0590
     tags: [Festival, Exhibition]
 
+  - id: oldbluelast
+    name: The Old Blue Last
+    url: https://www.theoldbluelast.com/tickets
+    address: 38 Great Eastern Street, London EC2A 3ES
+    city: London
+    area: Shoreditch
+    lat: 51.5250
+    lng: -0.0790
+    tags: [Music]
+
+  - id: sebright
+    name: Sebright Arms
+    url: https://www.sebrightarms.com/sebright-arms-whats-on
+    address: 31-35 Coate Street, London E2 9AG
+    city: London
+    area: Hackney
+    lat: 51.5325
+    lng: -0.0612
+    tags: [Music]
+
+  - id: mothclub
+    name: MOTH Club
+    url: https://mothclub.co.uk/All-Events
+    address: Old Trades Hall, Valette Street, London E9 6NU
+    city: London
+    area: Hackney Central
+    lat: 51.5458
+    lng: -0.0559
+    tags: [Music]
+
+  - id: blondies
+    name: Blondies Brewery
+    url: https://dice.fm/venue/blondies-brewery-m9nl
+    address: 258 Church Road, London E10 7JQ
+    city: London
+    area: Leyton
+    lat: 51.5662
+    lng: -0.0115
+    tags: [Music]
+
   # Not collected yet (enabled: false). Listed so `whatson access-check --all`
   # covers them. Coordinates are approximate.
   - id: royalalberthall
@@ -459,3 +499,15 @@ venues:
     tags: [Talks]
     enabled: false
     note: Its website blocks automated visits (Cloudflare challenge).
+
+  - id: shacklewell
+    name: The Shacklewell Arms
+    url: https://www.shacklewellarms.com/events
+    address: 71 Shacklewell Lane, London E8 2EB
+    city: London
+    area: Dalston
+    lat: 51.5530
+    lng: -0.0715
+    tags: [Music]
+    enabled: false
+    note: Planned. Its listings are on DICE; waiting for its DICE venue page.
