@@ -1,4 +1,4 @@
-{"generated_at":"2026-12-27T19:38:57+00:00","sources":[
+{"generated_at":"2026-12-27T19:43:17+00:00","sources":[
 {"venue_id":"topsecret","ok":true,"event_count":268,"error":null,"duration_s":61.0,"last_success":"2026-12-27T07:12:58Z","stale":false},
 {"venue_id":"unionchapel","ok":false,"event_count":107,"error":"returned no events (previously had some); keeping previous data","duration_s":0.4,"last_success":"2026-12-22T07:31:41Z","stale":true},
 {"venue_id":"saatchi","ok":true,"event_count":8,"error":null,"duration_s":4.0,"last_success":"2026-12-27T07:12:58Z","stale":false},
@@ -23,7 +23,7 @@
 {"venue_id":"excel","ok":false,"event_count":14,"error":"FetchError: HTTP 403 for https://www.excel.london/visitor/whats-on","duration_s":0.2,"last_success":"2026-12-25T22:52:59Z","stale":true},
 {"venue_id":"oldvic","ok":true,"event_count":5,"error":null,"duration_s":5.6,"last_success":"2026-12-27T07:12:58Z","stale":false},
 {"venue_id":"lexington","ok":true,"event_count":94,"error":null,"duration_s":94.8,"last_success":"2026-12-27T07:12:58Z","stale":false},
-{"venue_id":"genesis","ok":true,"event_count":6,"error":null,"duration_s":0.9,"last_success":"2026-12-27T07:12:58Z","stale":false},
+{"venue_id":"genesis","ok":true,"event_count":6,"error":null,"duration_s":1.1,"last_success":"2026-12-27T19:43:17Z","stale":false},
 {"venue_id":"yard","ok":true,"event_count":4,"error":null,"duration_s":0.4,"last_success":"2026-12-27T07:12:58Z","stale":false},
 {"venue_id":"space","ok":true,"event_count":16,"error":null,"duration_s":0.5,"last_success":"2026-12-27T07:12:58Z","stale":false},
 {"venue_id":"theatreship","ok":true,"event_count":12,"error":null,"duration_s":0.6,"last_success":"2026-12-27T07:12:58Z","stale":false},
@@ -34,4 +34,14 @@
 {"venue_id":"rbo","ok":true,"event_count":60,"error":null,"duration_s":0.6,"last_success":"2026-12-27T07:12:58Z","stale":false},
 {"venue_id":"tobaccodock","ok":true,"event_count":5,"error":null,"duration_s":8.1,"last_success":"2026-12-27T07:12:58Z","stale":false},
 {"venue_id":"earthackney","ok":true,"event_count":57,"error":null,"duration_s":57.5,"last_success":"2026-12-27T19:38:57Z","stale":false}
+],"planned":[
+{"id":"southbankcentre","name":"Southbank Centre","url":"https://www.southbankcentre.co.uk/whats-on/","city":"London","area":"South Bank","note":"Its website now blocks automated visits (Cloudflare challenge)."},
+{"id":"stratfordeast","name":"Stratford East","url":"https://www.stratfordeast.com/whats-on/","city":"London","area":"Stratford","note":"Its website now blocks automated visits (Cloudflare challenge)."},
+{"id":"youngvic","name":"Young Vic","url":"https://www.youngvic.org/whats-on/","city":"London","area":"Waterloo","note":"Its website now blocks automated visits (Cloudflare challenge)."},
+{"id":"royalalberthall","name":"Royal Albert Hall","url":"https://www.royalalberthall.com/tickets/list","city":"London","area":"South Kensington","note":"Its website blocks automated visits (Incapsula)."},
+{"id":"southwarkplayhouse","name":"Southwark Playhouse","url":"https://southwarkplayhouse.co.uk/","city":"London","area":"Elephant & Castle","note":"Its website blocked automated visits (captcha); to be rechecked."},
+{"id":"troxy","name":"Troxy","url":"https://troxy.co.uk/whats-on/","city":"London","area":"Limehouse","note":"Its website blocks automated visits (Cloudflare)."},
+{"id":"richmix","name":"Rich Mix","url":"https://richmix.org.uk/live-events/","city":"London","area":"Shoreditch","note":"Its website blocks automated visits (Cloudflare challenge)."},
+{"id":"whitechapelgallery","name":"Whitechapel Gallery","url":"https://www.whitechapelgallery.org/events-2-2/","city":"London","area":"Whitechapel","note":"Its website blocks automated visits."},
+{"id":"britishacademy","name":"The British Academy","url":"https://www.thebritishacademy.ac.uk/events/","city":"London","area":"St James's","note":"Its website blocks automated visits (Cloudflare challenge)."}
 ]}
