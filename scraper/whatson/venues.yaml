@@ -91,6 +91,7 @@ venues:
     lng: -0.1166
     tags: [Art, Classical, Comedy, Dance, Exhibition, Music, Talks, Theatre]
     enabled: false  # Cloudflare challenge since late 2026; see README
+    note: Its website now blocks automated visits (Cloudflare challenge).
 
   - id: sadlerswells
     name: Sadler's Wells
@@ -291,6 +292,7 @@ venues:
     lng: -0.0003
     tags: [Theatre]
     enabled: false  # Cloudflare challenge since late 2026; see README
+    note: Its website now blocks automated visits (Cloudflare challenge).
 
   - id: theatreship
     name: Theatreship
@@ -342,6 +344,7 @@ venues:
     lng: -0.1076
     tags: [Theatre]
     enabled: false  # Cloudflare challenge since late 2026; see README
+    note: Its website now blocks automated visits (Cloudflare challenge).
 
   - id: uniontheatre
     name: Union Theatre
@@ -385,6 +388,7 @@ venues:
     lng: -0.1774
     tags: [Classical, Comedy, Dance, Music]
     enabled: false
+    note: Its website blocks automated visits (Incapsula).
 
   - id: southwarkplayhouse
     name: Southwark Playhouse
@@ -396,6 +400,7 @@ venues:
     lng: -0.0976
     tags: [Theatre]
     enabled: false
+    note: Its website blocked automated visits (captcha); to be rechecked.
 
   - id: earthackney
     name: EartH Hackney
@@ -417,6 +422,7 @@ venues:
     lng: -0.0461
     tags: [Music, Nightlife]
     enabled: false
+    note: Its website blocks automated visits (Cloudflare).
 
   - id: richmix
     name: Rich Mix
@@ -428,6 +434,7 @@ venues:
     lng: -0.0741
     tags: [Comedy, Dance, Film, Music, Theatre]
     enabled: false
+    note: Its website blocks automated visits (Cloudflare challenge).
 
   - id: whitechapelgallery
     name: Whitechapel Gallery
@@ -439,6 +446,7 @@ venues:
     lng: -0.0703
     tags: [Art, Exhibition, Talks]
     enabled: false
+    note: Its website blocks automated visits.
 
   - id: britishacademy
     name: The British Academy
@@ -450,3 +458,4 @@ venues:
     lng: -0.1315
     tags: [Talks]
     enabled: false
+    note: Its website blocks automated visits (Cloudflare challenge).

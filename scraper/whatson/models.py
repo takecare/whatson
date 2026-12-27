@@ -28,6 +28,9 @@ class Venue(BaseModel):
     tags: list[str] = Field(default_factory=list)
     """What the venue generally hosts. Events without tags of their own inherit these."""
     enabled: bool = True
+    note: str | None = None
+    """Why a venue isn't collected (yet). Shown on the site's Sources table for venues
+    that aren't enabled."""
 
     @field_validator("tags")
     @classmethod

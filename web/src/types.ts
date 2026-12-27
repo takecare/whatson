@@ -46,9 +46,20 @@ export interface SourceStatus {
   stale: boolean;
 }
 
+/** A venue that isn't collected (yet), with why. */
+export interface PlannedVenue {
+  id: string;
+  name: string;
+  url: string;
+  area: string | null;
+  city: string;
+  note: string | null;
+}
+
 export interface Data {
   generatedAt: string | null;
   events: WhatsOnEvent[];
   venues: Map<string, Venue>;
   sources: SourceStatus[];
+  planned: PlannedVenue[];
 }

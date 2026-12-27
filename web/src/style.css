@@ -875,6 +875,16 @@ main {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.sources-divider th {
+  padding-top: 18px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.sources .is-planned td {
+  color: var(--muted);
+}
 .status.ok {
   color: var(--ok);
 }
