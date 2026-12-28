@@ -94,7 +94,7 @@ shows the current state.
 | Venue | Status | Why / how |
 |---|---|---|
 | The Top Secret Comedy Club | ✅ Collected | Asks the per-day endpoint their date picker uses; the listing's own page links are broken. |
-| Union Chapel | ✅ Collected | Listing page plus each event's page for the start time. They don't publish prices. |
+| Union Chapel | ✅ Collected | Redesigned in December 2026 as a Nuxt site: the What's On page embeds every upcoming event as data (name, dates, strapline such as "SOLD-OUT", image, booking link); each event's page adds the start time ("Start 7pm", else "Doors 7pm"), room and description (about 110 pages, 2 minutes). No categories or prices, so tags come from the title: Music unless it's comedy, a tour, a workshop or a choir/organ concert. |
 | Saatchi Gallery | ✅ Collected | WordPress REST API; dates come from each exhibition's description. |
 | Barbican | ✅ Collected | Day-by-day listing pages (`?page=N`, about six months ahead) plus each event's page for the first and last performance, hall and standard price. Showtimes load with JavaScript, so events on several days (films, runs) show as date ranges. About 6 minutes per run. |
 | Prince Charles Cinema | ✅ Collected | The whole programme is one page: each film with its showtimes by day, so one event per film with every showing. Format tags (35mm, 70mm, sing-along) go in the summary. Prices aren't listed. |

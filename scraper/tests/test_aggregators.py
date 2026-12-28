@@ -89,29 +89,29 @@ def test_topsecret(venues):
 
 
 def test_unionchapel(venues):
-    detail = "https://unionchapel.org.uk/venue/whats-on/deva-premal-miten-live-in-london-2026"
-    http = FakeFetcher(
-        {
-            venues["unionchapel"].url: "unionchapel/whats-on.html",
-            detail: "unionchapel/deva-premal-miten-live-in-london-2026.html",
-        }
-    )
-    events = list(UnionChapel(venues["unionchapel"], http, today=date(2026, 9, 29)).fetch_events())
+    base = "https://unionchapel.org.uk/venue/whats-on"
+    routes = {venues["unionchapel"].url: "unionchapel/whats-on.html"}
+    for slug in ("gong-bath-meditation-with-cathy-eastburn", "fin-taylor-friends-stand-up-for-rts"):
+        routes[f"{base}/{slug}"] = f"unionchapel/{slug}.html"
+    agg = UnionChapel(venues["unionchapel"], FakeFetcher(routes), today=date(2026, 12, 28))
+    listed = list(agg.fetch_events())
+    events = {e.title: e for e in listed}
 
-    assert len(events) == 109
-    deva = next(e for e in events if e.url == detail)
-    assert deva.title == "Deva Premal & Miten | Live in London 2026"
-    assert deva.start == datetime(2026, 9, 30, 19, 0, tzinfo=LONDON)  # from the detail page
-    assert deva.category == "Music"
-    assert deva.image_url and deva.image_url.endswith("(1).jpg")
-    assert deva.booking_url and "gigantic.com" in deva.booking_url
-    assert deva.summary
-
-    # Other detail pages aren't in the fixtures: those events keep their date only.
-    others = [e for e in events if e.url != detail]
-    assert all(isinstance(e.start, date) and not isinstance(e.start, datetime) for e in others)
-    assert sum(e.sold_out for e in events) == 1
-    assert {e.category for e in events} == {"Music", "Workshop"}
+    # Every event is in the page's Nuxt data, not just the cards it first draws.
+    assert len(listed) == 107
+    gong = events["Gong Bath Meditation with Cathy Eastburn"]
+    assert gong.start == datetime(2027, 1, 6, 19, 0, tzinfo=LONDON)  # "Start 7pm" beats "Doors"
+    assert gong.space == "Union Chapel bar" and gong.tags == ["Workshop"]
+    assert gong.summary and gong.summary.startswith("Come join us")  # booking lines skipped
+    assert gong.booking_url and "eventbrite" in gong.booking_url
+    assert gong.image_url and gong.image_url.startswith("https://unionchapel.pazaz.studio/assets/")
+    fin = events["Fin Taylor & Friends: Stand up for RTS"]
+    assert fin.sold_out and fin.tags == ["Comedy"]  # its strapline is "SOLD-OUT"
+    assert isinstance(fin.start, datetime)
+    # Without a saved event page, an event keeps its date only.
+    lynch = events["Stephen Lynch: The Me Tour"]
+    assert lynch.start == date(2027, 1, 8) and lynch.summary is None
+    assert sum(e.sold_out for e in listed) == 2
 
 
 def test_saatchi(venues):
