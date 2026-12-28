@@ -313,6 +313,8 @@ venues:
     lat: 51.5463
     lng: -0.0555
     tags: [Comedy, Theatre, Music, Opera, Dance]
+    enabled: false  # Cloudflare challenge since December 2026; see README
+    note: Its website now blocks automated visits (Cloudflare challenge).
 
   - id: kingshead
     name: King's Head Theatre
