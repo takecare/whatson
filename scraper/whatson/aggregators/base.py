@@ -115,3 +115,62 @@ def next_data(html: str, key: str) -> Any:
     if at < 0:
         return None
     return json.JSONDecoder().raw_decode(flight, at)[0]
+
+
+_NUXT_DATA = re.compile(r'<script[^>]*id="__NUXT_DATA__"[^>]*>(.*?)</script>', re.S)
+# Wrappers Nuxt puts around reactive values: ["Reactive", index].
+_NUXT_WRAPPERS = {"Reactive", "ShallowReactive", "Ref", "ShallowRef", "EmptyRef", "EmptyShallowRef"}
+
+
+def nuxt_data(html: str) -> Any:
+    """The data a Nuxt 3 page embeds in its __NUXT_DATA__ script, decoded, or None.
+    Nuxt stores it as one flat list in which values point at other entries by index."""
+    m = _NUXT_DATA.search(html)
+    if not m:
+        return None
+    flat = json.loads(m.group(1))
+    memo: dict[int, Any] = {}
+
+    def get(i: int) -> Any:
+        if i in memo:
+            return memo[i]
+        v = flat[i]
+        if isinstance(v, dict):
+            out: dict[str, Any] = {}
+            memo[i] = out  # before recursing: entries can refer back
+            out.update({k: get(x) if isinstance(x, int) else x for k, x in v.items()})
+            return out
+        if isinstance(v, list) and v and isinstance(v[0], str) and v[0] in _NUXT_WRAPPERS:
+            result = get(v[1]) if len(v) > 1 else None
+        elif isinstance(v, list) and v and v[0] in ("Set", "Date"):
+            result = v[1] if v[0] == "Date" else [get(x) for x in v[1:]]
+        elif isinstance(v, list):
+            result = [get(x) if isinstance(x, int) else x for x in v]
+        else:
+            result = v
+        memo[i] = result
+        return result
+
+    return get(0)
+
+
+def find_dicts(data: Any, *keys: str) -> list[dict[str, Any]]:
+    """Every dict in ``data`` (however nested) that has all ``keys``."""
+    found: list[dict[str, Any]] = []
+    seen: set[int] = set()
+
+    def walk(node: Any) -> None:
+        if id(node) in seen:
+            return
+        seen.add(id(node))
+        if isinstance(node, dict):
+            if all(k in node for k in keys):
+                found.append(node)
+            for v in node.values():
+                walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v)
+
+    walk(data)
+    return found
