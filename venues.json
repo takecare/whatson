@@ -1,4 +1,4 @@
-{"generated_at":"2026-12-27T19:51:35+00:00","venues":[
+{"generated_at":"2026-12-28T07:21:47+00:00","venues":[
 {"id":"topsecret","name":"The Top Secret Comedy Club","url":"https://thetopsecretcomedyclub.co.uk/events-listings/","address":"170 Drury Lane, London WC2B 5QF","city":"London","area":"Covent Garden","lat":51.5155,"lng":-0.1219,"tags":["Comedy"]},
 {"id":"unionchapel","name":"Union Chapel","url":"https://unionchapel.org.uk/venue/whats-on","address":"19b Compton Terrace, London N1 2UN","city":"London","area":"Islington","lat":51.5437,"lng":-0.1026,"tags":["Music"]},
 {"id":"saatchi","name":"Saatchi Gallery","url":"https://www.saatchigallery.com/whats-on","address":"Duke of York's HQ, King's Road, London SW3 4RY","city":"London","area":"Chelsea","lat":51.4906,"lng":-0.1587,"tags":["Art","Exhibition"]},
@@ -27,7 +27,6 @@
 {"id":"yard","name":"The Yard Theatre","url":"https://www.theyardtheatre.co.uk/whats-on","address":"Unit 2a Queen's Yard, White Post Lane, London E9 5EN","city":"London","area":"Hackney Wick","lat":51.544,"lng":-0.0249,"tags":["Nightlife","Theatre"]},
 {"id":"space","name":"The Space","url":"https://space.org.uk/whats-on/","address":"269 Westferry Road, London E14 3RS","city":"London","area":"Isle of Dogs","lat":51.4905,"lng":-0.0233,"tags":["Comedy","Music","Theatre"]},
 {"id":"theatreship","name":"Theatreship","url":"https://theatreship.co.uk/#tickets","address":"Millwall Cutting, Arts and Heritage Berth, London E14 9SH","city":"London","area":"Canary Wharf","lat":51.5011,"lng":-0.0161,"tags":["Film","Music"]},
-{"id":"hackneyempire","name":"Hackney Empire","url":"https://www.hackneyempire.co.uk/whats-on","address":"291 Mare Street, London E8 1EJ","city":"London","area":"Hackney Central","lat":51.5463,"lng":-0.0555,"tags":["Comedy","Dance","Music","Opera","Theatre"]},
 {"id":"kingshead","name":"King's Head Theatre","url":"https://kingsheadtheatre.com/whats-on","address":"Islington Square, 115 Upper Street, London N1 1QN","city":"London","area":"Islington","lat":51.5392,"lng":-0.1027,"tags":["Theatre"]},
 {"id":"almeida","name":"Almeida Theatre","url":"https://almeida.co.uk/whats-on/","address":"Almeida Street, London N1 1TA","city":"London","area":"Islington","lat":51.5395,"lng":-0.1025,"tags":["Theatre"]},
 {"id":"uniontheatre","name":"Union Theatre","url":"https://uniontheatre.biz/whats-on/","address":"Old Union Arches, 229 Union Street, London SE1 0LR","city":"London","area":"Southwark","lat":51.5039,"lng":-0.101,"tags":["Theatre"]},
